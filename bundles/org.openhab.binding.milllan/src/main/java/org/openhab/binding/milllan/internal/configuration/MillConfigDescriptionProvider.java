@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
@@ -175,7 +176,7 @@ public class MillConfigDescriptionProvider implements ConfigDescriptionProvider 
             Map<String, ParameterDescription> enabledMap = enabledParameters.get(uri);
             if (enabledMap == null) {
                 enabledMap = new LinkedHashMap<>();
-                enabledParameters.put(uri, enabledMap);
+                enabledParameters.put(Objects.requireNonNull(uri), enabledMap);
             }
 
             ParameterDescription parameter;

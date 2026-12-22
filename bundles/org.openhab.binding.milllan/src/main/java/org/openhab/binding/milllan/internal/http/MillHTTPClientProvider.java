@@ -13,8 +13,8 @@
  */
 package org.openhab.binding.milllan.internal.http;
 
-import java.io.InputStream;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.ExecutionException;
@@ -26,7 +26,8 @@ import org.eclipse.jdt.annotation.Nullable;
 import org.eclipse.jetty.client.HttpClient;
 import org.eclipse.jetty.client.api.ContentResponse;
 import org.eclipse.jetty.client.api.Request;
-import org.eclipse.jetty.client.util.InputStreamContentProvider;
+import org.eclipse.jetty.client.util.StringContentProvider;
+import org.eclipse.jetty.http.HttpField;
 import org.eclipse.jetty.http.HttpHeader;
 import org.eclipse.jetty.http.HttpMethod;
 import org.eclipse.jetty.util.ssl.SslContextFactory.Client;
@@ -100,8 +101,8 @@ public class MillHTTPClientProvider {
         URI uri,
         HttpMethod method,
         @Nullable Map<String, String> headers,
-        @Nullable InputStream content,
-        @Nullable String contentType, //Doc: Ignored in content is null
+        @Nullable String content,
+        @Nullable String contentType,
         long timeout,
         @Nullable TimeUnit timeUnit
     ) throws MillException {
@@ -121,13 +122,34 @@ public class MillHTTPClientProvider {
         }
 
         if (content != null) {
-            try (InputStreamContentProvider inputStreamContentProvider = new InputStreamContentProvider(content)) {
-                request.content(inputStreamContentProvider, contentType);
-            }
+            request.content(new StringContentProvider(content, StandardCharsets.UTF_8));
+        }
+
+        if (logger.isTraceEnabled()) {
+            request.onRequestCommit(req -> {
+                StringBuilder sb = new StringBuilder(50).append("Sending HTTP ").append(req.getMethod())
+                    .append(" request to \"").append(req.getURI()).append('"').append("\n  Headers: ");
+                boolean first = true;
+                for (HttpField field : req.getHeaders()) {
+                    if (first) {
+                        first = false;
+                    } else {
+                        sb.append(", ");
+                    }
+                    if ("Authentication".equals(field.getName())) {
+                        sb.append(field.getName()).append(": xxxxx");
+                    } else {
+                        sb.append(field.getName()).append(": ").append(field.getValue());
+                    }
+                }
+                if (content != null) {
+                    sb.append("\n  Content: ").append(content);
+                }
+                logger.trace(sb.toString());
+            });
         }
 
         try {
-            logger.trace("Sending HTTP request: {}", request);
             return request.send();
         } catch (ExecutionException e) {
             Throwable cause = e.getCause() == null ? e : e.getCause();

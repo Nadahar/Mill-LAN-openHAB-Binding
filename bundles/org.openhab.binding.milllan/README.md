@@ -6,6 +6,13 @@ To control Mill devices using "the cloud", use the official [Millheat binding](h
 
 ![Invisible_control_panel](doc/Invisible_control_panel.png)![OIL1500WIFI3BLACK](doc/OIL1500WIFI3BLACK.png)![CO1500MAXWIFI3](doc/CO1500MAXWIFI3.png)
 
+## Versioning
+
+This binding uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html), but to accommodate changes to Jetty in openHAB core, a split has been introduced:
+
+* 1.x - openHAB 4.1 to below 5.3
+* 2.x - openHAB 5.3 and above
+
 ## Supported Things
 
 This binding aims to support all Mill devices that have a local REST API.
