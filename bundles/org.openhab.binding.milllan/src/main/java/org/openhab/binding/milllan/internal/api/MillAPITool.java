@@ -13,8 +13,6 @@
  */
 package org.openhab.binding.milllan.internal.api;
 
-import java.io.ByteArrayInputStream;
-import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
 import java.net.URI;
@@ -26,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
-import org.eclipse.jetty.client.api.ContentResponse;
+import org.eclipse.jetty.client.ContentResponse;
 import org.eclipse.jetty.http.HttpMethod;
 import org.eclipse.jetty.http.HttpStatus;
 import org.openhab.binding.milllan.internal.MillUtil;
@@ -210,7 +208,7 @@ public class MillAPITool {
      *
      * @param hostname the hostname or IP address to contact.
      * @param apiKey the API key or {@code null}.
-     * @param offset the temperature offset in 캜.
+     * @param offset the temperature offset in 째C.
      * @return The resulting {@link Response}.
      * @throws MillException If an error occurs during the operation.
      */
@@ -414,7 +412,7 @@ public class MillAPITool {
      * @param hostname the hostname or IP address to contact.
      * @param apiKey the API key or {@code null}.
      * @param temperatureType the {@link TemperatureType} for which to set the target temperature.
-     * @param value the target temperature in 캜.
+     * @param value the target temperature in 째C.
      * @return The resulting {@link Response}.
      * @throws MillException If an error occurs during the operation.
      */
@@ -846,8 +844,8 @@ public class MillAPITool {
      *
      * @param hostname the hostname or IP address to contact.
      * @param apiKey the API key or {@code null}.
-     * @param upper the upper hysteresis limit in 캜.
-     * @param lower the lower hysteresis limit in 캜.
+     * @param upper the upper hysteresis limit in 째C.
+     * @param lower the lower hysteresis limit in 째C.
      * @return The resulting {@link Response}.
      * @throws MillException If an error occurs during the operation.
      */
@@ -880,7 +878,7 @@ public class MillAPITool {
      *
      * @param hostname the hostname or IP address to contact.
      * @param apiKey the API key or {@code null}.
-     * @param value the target temperature in 캜.
+     * @param value the target temperature in 째C.
      * @return The resulting {@link Response}.
      * @throws MillException If an error occurs during the operation.
      */
@@ -959,8 +957,8 @@ public class MillAPITool {
      *
      * @param hostname the hostname or IP address to contact.
      * @param apiKey the API key or {@code null}.
-     * @param min the minimum set-temperature in 캜.
-     * @param max the maximum set-temperature in 캜.
+     * @param min the minimum set-temperature in 째C.
+     * @param max the maximum set-temperature in 째C.
      * @return The resulting {@link Response}.
      * @throws MillException If an error occurs during the operation.
      */
@@ -1187,12 +1185,12 @@ public class MillAPITool {
         @Nullable String content,
         long timeout,
         @Nullable TimeUnit timeUnit,
-        boolean throwOnAPIStatus //Doc: Throws an exception if the returned status isn't ok
+        boolean throwOnAPIStatus
     ) throws MillException {
-        InputStream is = null;
+        String cont = null;
         String contentType = null;
         if (content != null && MillUtil.isNotBlank(content)) {
-            is = new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
+            cont = content;
             contentType = "application/json";
         }
 
@@ -1206,7 +1204,7 @@ public class MillAPITool {
             }
             logger.debug("{}", sb.toString());
         }
-        ContentResponse response = httpClientProvider.send(uri, method, headers, is, contentType, timeout, timeUnit);
+        ContentResponse response = httpClientProvider.send(uri, method, headers, cont, contentType, timeout, timeUnit);
         int httpStatus;
         if (HttpStatus.isClientError(httpStatus = response.getStatus())) {
             throw new MillHTTPResponseException(
