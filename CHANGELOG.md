@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
+### Changed
+
+- Made necessary changes for Jetty 12.
+
+## [1.0.4] - 2026-12-22
+
+### Changed
+
+- `MillHTTPClientProvider.send()` takes `String` instead of `InputStream` for content.
+- Improved `MillHTTPClientProvider.send()` `TRACE` logging.
+
 ## [1.0.3] - 2026-07-03
 
 ### Fixed
@@ -36,7 +49,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### First release
 
-[Unreleased]: https://github.com/Nadahar/Mill-LAN-openHAB-Binding/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/Nadahar/Mill-LAN-openHAB-Binding/compare/v1.0.4...HEAD
+[2.0.0]: https://github.com/Nadahar/Mill-LAN-openHAB-Binding/releases/tag/v2.0.0
+[1.0.4]: https://github.com/Nadahar/Mill-LAN-openHAB-Binding/releases/tag/v1.0.4
 [1.0.3]: https://github.com/Nadahar/Mill-LAN-openHAB-Binding/releases/tag/v1.0.3
 [1.0.2]: https://github.com/Nadahar/Mill-LAN-openHAB-Binding/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Nadahar/Mill-LAN-openHAB-Binding/releases/tag/v1.0.1
